@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yahui Studio — Vibe Code Production Rescue &amp; Async n8n AI Workflows</title>
+  <meta name="description" content="Productized engineering sprints by Yahui Studio: harden AI-built apps (Lovable, Bolt, Cursor, Supabase) for production launch and deploy turnkey async n8n AI workflows." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-alt: #182235;
+      --border: #263248;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --brand: #38bdf8;
+      --brand-strong: #0284c7;
+      --accent: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.88);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .logo span { color: var(--brand); }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .btn {
+      display: inline-block;
+      background: var(--brand-strong);
+      color: #fff !important;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #0369a1; text-decoration: none; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text) !important;
+    }
+    .btn-outline:hover { border-color: var(--brand); background: rgba(56, 189, 248, 0.08); }
+    .hero {
+      padding: 76px 0 56px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    .section-title { font-size: 28px; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .section-sub { color: var(--muted); margin: 0 0 36px; max-width: 680px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.featured {
+      border-color: var(--brand);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.07) 0%, var(--surface) 100%);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 20px; }
+    .card p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+    .price {
+      font-size: 34px;
+      font-weight: 800;
+      margin: 6px 0 4px;
+    }
+    .price span { font-size: 14px; font-weight: 400; color: var(--muted); }
+    .turnaround {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    ul.features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      flex: 1;
+    }
+    ul.features li {
+      font-size: 14px;
+      color: #cbd5e1;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(38, 50, 72, 0.6);
+    }
+    ul.features li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .step-num {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--brand);
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0 56px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="logo">Yahui <span>Studio</span></a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#workflows">n8n Workflows</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#how-it-works">How It Works</a>
+        <a class="btn" href="#pricing">Book a Sprint</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="badge">100% Async Senior Engineering · Zero Discovery Calls</div>
+      <h1>Ship Your AI-Built MVP Safely &amp; Automate Ops with n8n</h1>
+      <p>
+        Yahui Studio delivers fixed-price engineering sprints to rescue stalled Lovable, Bolt, and Cursor codebases—and deploys production-grade n8n AI automation pipelines with clear Loom documentation.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#pricing">View Fixed-Price Packages</a>
+        <a class="btn btn-outline" href="mailto:luyh2008@gmail.com?subject=Technical%20Diagnostic%20Inquiry%20-%20Yahui%20Studio">Email Diagnostic Request</a>
+      </div>
+    </div>
+
+    <section id="services">
+      <h2 class="section-title">Two Focused Productized Tracks</h2>
+      <p class="section-sub">Engineered by an 8+ year full-stack software architect specializing in TypeScript, Next.js, Vue 3, Supabase, Python, Java, and Docker.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Track 1: Vibe Code Rescue &amp; Hardening</h3>
+          <p>Built a promising prototype with AI coding tools, only to run into security gaps, broken payment callbacks, or fragile state logic right before launch?</p>
+          <ul class="features">
+            <li>Supabase &amp; PostgreSQL Row-Level Security (RLS) policy lockdown</li>
+            <li>Removal of exposed API keys &amp; credentials from client bundles</li>
+            <li>Idempotent Stripe / MoR subscription &amp; webhook debugging</li>
+            <li>Clean Docker, Vercel, or Cloudflare production deployment</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Track 2: Async n8n &amp; AI Agent Pipelines</h3>
+          <p>Eliminate manual operational bottlenecks with reliable, error-handled n8n workflows tailored to your existing business stack.</p>
+          <ul class="features">
+            <li>60-second inbound lead research, scoring &amp; Gmail auto-drafting</li>
+            <li>Automated e-commerce product image &amp; ad creative generation</li>
+            <li>Multi-platform content repurposing (YouTube/Voice to X &amp; LinkedIn)</li>
+            <li>Custom Model Context Protocol (MCP) &amp; internal database bridges</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflows">
+      <h2 class="section-title">Ready-to-Deploy n8n Automation Blueprints</h2>
+      <p class="section-sub">Each workflow is customized to your APIs, tested against rate-limit edge cases, and delivered directly into your cloud or self-hosted n8n instance.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Instant AI Lead Triage</h3>
+          <p>Captures Webflow/Tally/Typeform webhooks, enriches company context, scores buyer intent via LLM, drafts a contextual reply in Gmail Drafts, and alerts Slack or Telegram.</p>
+        </div>
+        <div class="card">
+          <h3>E-Commerce Creative Engine</h3>
+          <p>Watches Google Drive or Airtable for raw product photos, strips backgrounds, generates 5–10 consistent brand-styled marketing visuals, and syncs outputs automatically.</p>
+        </div>
+        <div class="card">
+          <h3>Founder Content Multiplier</h3>
+          <p>Transforms a dropped voice memo, RSS post, or YouTube transcript into structured X threads, LinkedIn posts, and newsletter drafts with one-tap Telegram approval.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">Transparent, Fixed-Scope Pricing</h2>
+      <p class="section-sub">No hidden hourly billing surprises. Every package delivers tangible code patches, workflow blueprints, and an async video walkthrough.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Security &amp; Bug Fix Sprint</h3>
+          <div class="price">$199 <span>USD / one-time</span></div>
+          <div class="turnaround">Estimated Delivery: 24–48 Hours</div>
+          <p>Fast surgical intervention for a specific blocker or pre-launch security sweep on an AI-built web app.</p>
+          <ul class="features">
+            <li>Written vulnerability &amp; secret exposure audit report</li>
+            <li>Supabase / Firebase RLS security policy patch PR</li>
+            <li>Resolution of 1 critical auth, API, or payment webhook bug</li>
+            <li>Concise Loom video walkthrough of all code changes</li>
+          </ul>
+          <a class="btn" href="mailto:luyh2008@gmail.com?subject=Order%20Security%20%26%20Bug%20Fix%20Sprint%20(%24199)">Request $199 Sprint</a>
+        </div>
+
+        <div class="card featured">
+          <h3>Turnkey n8n AI Workflow</h3>
+          <div class="price">$599 <span>USD / one-time</span></div>
+          <div class="turnaround">Estimated Delivery: 3–4 Business Days</div>
+          <p>End-to-end architecture, integration, and deployment of one production n8n + LLM automation workflow.</p>
+          <ul class="features">
+            <li>1 complete multi-node n8n workflow blueprint (JSON + setup)</li>
+            <li>Integration with up to 4 APIs (CRM, Gmail, Slack, Telegram, LLM)</li>
+            <li>Built-in retry logic, error alerts &amp; credential isolation</li>
+            <li>Async onboarding guide + 7 days of post-delivery bug support</li>
+          </ul>
+          <a class="btn" href="mailto:luyh2008@gmail.com?subject=Order%20Turnkey%20n8n%20AI%20Workflow%20(%24599)">Order $599 Workflow</a>
+        </div>
+
+        <div class="card">
+          <h3>Productionize Your MVP</h3>
+          <div class="price">$799 <span>USD / one-time</span></div>
+          <div class="turnaround">Estimated Delivery: 5 Business Days</div>
+          <p>Comprehensive refactoring and cloud deployment to turn a fragile prototype into a stable, launch-ready product.</p>
+          <ul class="features">
+            <li>Full-stack security hardening &amp; environment separation</li>
+            <li>End-to-end payment checkout &amp; webhook state synchronization</li>
+            <li>Database schema cleanup, indexing &amp; API error handling</li>
+            <li>Production cloud deployment + 14-day stability warranty</li>
+          </ul>
+          <a class="btn" href="mailto:luyh2008@gmail.com?subject=Order%20Productionize%20MVP%20Package%20(%24799)">Book $799 Production Sprint</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <h2 class="section-title">How Async Delivery Works</h2>
+      <p class="section-sub">Designed for busy founders across North America, Europe, and APAC.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Submit Bottleneck Brief</h3>
+          <p>Share your GitHub repository or a 3-sentence workflow requirement via email (<a href="mailto:luyh2008@gmail.com">luyh2008@gmail.com</a>) to confirm scope fit before payment.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Async Sprint Execution</h3>
+          <p>Once confirmed and checked out, engineering begins immediately. We build and test in isolated staging branches or sandboxed n8n environments.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>PR / Blueprint &amp; Loom Handover</h3>
+          <p>Receive a clean Pull Request or exported n8n JSON blueprint alongside a step-by-step video walkthrough. You retain 100% ownership of all deliverables.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong>Yahui Studio</strong> · Independent Software Engineering &amp; AI Automation<br />
+        Customer Support: <a href="mailto:luyh2008@gmail.com">luyh2008@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./terms.html">Terms of Service &amp; Refund Policy</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="mailto:luyh2008@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
